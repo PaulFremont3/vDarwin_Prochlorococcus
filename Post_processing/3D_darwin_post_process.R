@@ -5,18 +5,19 @@ library('pals')
 source('functions_map.R')
 
 
+
 directory=commandArgs(trailingOnly=T)[1]
 date=commandArgs(trailingOnly=T)[2]
 suffix=commandArgs(trailingOnly=T)[3]
 
-# tracers names
+
+
 names_tracers=c('Susceptible', 'Infected','Resistant',  'Zooplankton',  'Virus', '%Inf', '%Vmort', '%Zmort', '%Omort', 'Total_P', 'GR_S', 'NPP', 'DIC', 'NO3', 'NO2', 'NH4', 'PO4', 'FeT', 'SiO2', 'DOC', 'DON', 'DOP', 'DOFe', 'POC', 'PON', 'POP', 'POFe', 'POSi',
 	       	'PIC', 'Alk', 'O2', 'CDOM', 'log10_DON_NO3', 'log10_DON_DIN','VL', 'GR_I','TDN', 'DIN', 'chl', 'C/chl', 'Mort_S', 'Mort_I', 'Mort', 'LR_Z', 'LR_V', 'LR_O', 'GR')
 data_list=rep(list(array(NA, dim = c(360, 160, 23, 12))), length(names_tracers))
 names(data_list)=names_tracers
 times=seq(26160, 28800, 240)
 
-# grid files
 lon=readRDS('lon.rds')
 lat=readRDS('lat.rds')
 depths=readRDS('depths.rds')
@@ -33,7 +34,6 @@ max_lt=90
 step_lo=60
 step_lt=30
 
-# store data in a list
 for (k in 1:12){
 	file=list.files(path = paste('../',directory,'/diags_mds_',date,'/', sep=''),pattern = paste("biomass_c\\.00000", times[k],'.nc',sep=''))
 	u=ncdf4::nc_open(paste('../',directory,'/diags_mds_',date,'/', file,sep=''))
@@ -45,10 +45,10 @@ for (k in 1:12){
     	count=1
 	for (j in 1:20){
 		namet=tracers[j]
-	        nt=tracers[count]
-                data_list[[nt]][,,,k]=t1[,,,j]
+	    nt=tracers[count]
+        data_list[[nt]][,,,k]=t1[,,,j]
 		count=count+1
-        }
+    }
 	
 	file=list.files(path = paste('../',directory,'/diags_mds_',date,'/', sep=''),pattern = paste("GR\\.00000", times[k],'.nc',sep=''))
 	u=ncdf4::nc_open(paste('../',directory,'/diags_mds_',date,'/', file,sep=''))
@@ -79,7 +79,7 @@ for (k in 1:12){
 	data_list[['chl']][,,,k]=t1[,,,1]+t1[,,,2]
 }
 
-# calculate some new quantiites like the percentage of infected cells
+
 p_inf=data_list[['Infected']]*100/(data_list[['Infected']]+data_list[['Susceptible']])
 data_list[['%Inf']]=p_inf
 
@@ -98,16 +98,30 @@ data_list[['log10_DON_DIN']]=log10_DON_DIN
 
 data_list[['TDN']]=data_list[['DON']]+data_list[['NO3']]+data_list[['NO2']]+data_list[['NH4']]
 
+
+print('ok1')
 dzs=depths_l-depths_u
 dzs=abs(dzs)
 dzs=as.numeric(dzs)
+saveRDS(depths, 'depths.rds')
+saveRDS(depths_u, 'depths_u.rds')
+saveRDS(depths_l, 'depths_l.rds')
 
 
-ds=0.075
-
-gz=9.8*0.226*2
-tau=0.37
-
+ds=0.05
+if (grepl('Frem', directory)){
+	gz=9.8*0.226*2
+	tau=0.37
+} else if (grepl('def', directory)){
+	gz=5.16793
+	tau=1
+} else if (grepl('Beck', directory)){
+        gz=1.886793*1.5*2
+        tau=0.25
+} else{
+	gz=9.8*0.226*2
+        tau=0.37
+}
 
 if (grepl('no_virus', suffix)){
 	data_list[['Virus']]=array(0, dim = c(360, 160, 23, 12))
@@ -127,10 +141,8 @@ data_list[['GR']]=data_list[['GR_S']]+data_list[['GR_I']]
 pVmort=data_list[['VL']]*100/(data_list[['GR_S']]+data_list[['GR_I']]+data_list[['VL']]+data_list[['Mort']])
 data_list[['%Vmort']]=pVmort
 
-
 pZmort=(data_list[['GR_S']]+data_list[['GR_I']])*100/(data_list[['GR_S']]+data_list[['GR_I']]+data_list[['VL']]+data_list[['Mort']])
 data_list[['%Zmort']]=pZmort
-
 
 pOmort=data_list[['Mort']]*100/(data_list[['GR_S']]+data_list[['GR_I']]+data_list[['VL']]+data_list[['Mort']])
 data_list[['%Omort']]=pOmort
@@ -155,8 +167,9 @@ data_list[['C/chl']]=C_chl
 for (t in names_tracers){
   data_list[[t]][is.na(data_list[['%Inf']])]=NA
 }
- 
-# function for weighted sum
+
+
+
 sum_x=function(x, dzs, j){
 	if (all(is.na(x))){
 		a=NA
@@ -168,26 +181,39 @@ sum_x=function(x, dzs, j){
 
 
 t1=data_list[['NPP']]
-jnpp=9
-t1_int <- apply(t1[,,1:jnpp,1:12], c(1,2,4), sum_x, dzs=dzs, j=jnpp)#function(x) {sum(x * dzs[1:6], na.rm = TRUE)}) # depth weighted sum
+if (grepl('surf', suffix)){
+	jnpp=1
+} else if (grepl('100m', suffix)){
+        jnpp=6
+} else{
+	jnpp=9
+}
+
+t1_int <- apply(t1[,,1:jnpp,1:12, drop=FALSE], c(1,2,4), sum_x, dzs=dzs, j=jnpp) # depth weighted sum
 t1 <- apply(t1_int, c(1,2), function(x) {sum(x * 30, na.rm = TRUE)}) # sum over the month of 30 days
 t1 <- t1/ 1000 * 12 # gC.m-2.y-1 # convert
 t1[t1==0]=NA
 NPP=t1
 rm(t1)
-
 print(dzs)
 
 sum_x_bis=function(x, dzs, j){
         if (all(is.na(x))){
                 a=NA
         } else{
-                a=sum((x[!is.na(x)] * dzs[1:j][!is.na(x)])/sum(dzs[1:j][!is.na(x)]))#sum(x * dzs[1:6], na.rm = TRUE)
+                a=sum((x[!is.na(x)] * dzs[1:j][!is.na(x)])/sum(dzs[1:j][!is.na(x)]))
         }
   return(a)
 }
 
-# output plots file
+if (grepl('surf', suffix)){
+        jo=1
+} else if (grepl('100m', suffix)){
+	jo=6
+} else{
+        jo=6
+}
+
 pdf(paste('3D_darwin_maps_',suffix,'.pdf', sep=''), width = 10, height = 6)
 for (t in names_tracers){
   print(t)
@@ -195,13 +221,12 @@ for (t in names_tracers){
   if (t=='NPP'){
 	t1=NPP
 	data_list[['NPP_annual']]=t1
-  }else{
-  	jo=6
-	# calculate depth and time averaged mean
-	t1=apply(t1[,,1:jo,1:12], c(1,2, 4), sum_x_bis, dzs=dzs, j=jo)# depth weighted average
+  } else{
+	t1=apply(t1[,,1:jo,1:12, drop=FALSE], c(1,2, 4), sum_x_bis, dzs=dzs, j=jo)# depth weighted average
   	t1=apply(t1, c(1,2), function(x) {mean(x, na.rm = TRUE)}) # average across the year
   	t1[is.na(NPP)]=NA	
   }
+  print(sum(sum(t1, na.rm=T), na.rm=T))
   if (sum(sum(t1, na.rm=T), na.rm=T)!=0){
     if (t %in% c('%Inf', '%Vmort', '%Zmort', '%Omort')){
       zlim=c(0,100)
@@ -238,14 +263,12 @@ for (t in names_tracers){
       }
 
       if (t=='C/chl'){
-	    zlim=c(min(t1, na.rm=T), max(t1, na.rm=T))
+	zlim=c(min(t1, na.rm=T), max(t1, na.rm=T))
         lab='gC/gchl'
         colos=jet.colors(100)
       }
     }
     breaks <- seq(zlim[1], zlim[2], length.out = length(colos) + 1)
-    
-    # plot map
     template_map(min_lo, max_lo, min_lt, max_lt)
     # overlay the raster
     image(lon, lat, t1,
@@ -259,8 +282,7 @@ for (t in names_tracers){
             add = TRUE, useRaster = TRUE, col = colos, zlim = c(0, max(t1, na.rm=T)))
       axis_map(min_lo, max_lo, min_lt, max_lt, step_lo, step_lt)
     }
-
-	# legend 
+    
     # 1️⃣ Determine limits
     t1_min <- zlim[1]
     t1_max <- zlim[2]
@@ -291,7 +313,7 @@ for (t in names_tracers){
 }
 dev.off()
 
-# save data
+
 saveRDS(data_list, paste('data_3D_darwin_10th_year_',suffix ,'.rds',sep=''))
 
 
