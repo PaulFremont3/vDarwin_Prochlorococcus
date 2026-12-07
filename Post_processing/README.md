@@ -4,6 +4,8 @@ Dependencies: R version 4.3.2 or equivalent, R libraries: ncdf4, viridis, matlab
 
 Note: the pipeline is written for running on a HPC system using sbatch (slurm). Alternatively, you can run the pipeline on your computer by running the Rscript commands found in the `.sbatch` files
 
+If you ran again all simulations, you can proceed to step 1, or if you downloaded model data outputs from the zenodo archive, you can proceed to step 2 directly.
+
 ## 1. Post process each simulation: script `3D_darwin_post_process.R`
 ### 1.1  Post process each simulation
 This step is possible only if you ran simulations beforehand (follow steps in folders `run/` then `Simulations/`. Following steps can be done directly (`.rds` files are availble in the zenodo archive)  
