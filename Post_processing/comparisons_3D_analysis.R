@@ -108,7 +108,7 @@ if (ref_sim=='no_virus'){
   suffixes=c('virus_shunt-0','virus_shunt-25', 'virus_shunt-50','virus_shunt-60' , 'virus_shunt-75', 'virus_shunt-90' ,'virus_shunt-100', 'no_virus')
   suffixes_bis=c('V0', 'V25','V50','V60', 'V75', 'V90','V100', 'NV')
 } else if (ref_sim=='no_virus_shunt_all_100m'){
-  suffixes=c('virus_shunt-0_100m','virus_shunt-25_100m', 'virus_shunt-50_100m','virus_shunt-60_100m' , 'virus_shunt-75_100m', 'virus_shunt-90_100m' ,'virus_shunt-100_100m', 'no_virus_100m')
+  suffixes=c( 'virus_shunt-50_100m', 'virus_shunt-75_100m' ,'virus_shunt-100_100m', 'no_virus_100m')
   suffixes_bis=c('V0', 'V25','V50','V60', 'V75', 'V90','V100', 'NV')
 } else if (ref_sim=='virus_misc'){
   suffixes=c('virus_shunt-100_no_I', 'virus_shunt-100_I_growth','virus_shunt-100_no_DON_transport', 'virus_shunt-100')
