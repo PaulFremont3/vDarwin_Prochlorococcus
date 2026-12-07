@@ -45,7 +45,12 @@ OR
   - `transect_position_*name*.pdf'`: transect position
   - `*name*_darwin_maps_comparisons_*sca*_*type*_ref-*ref_sim*.pdf'`: pdfs of model comparisons on the same scale
   - `*name*_darwin_maps_comparisons_delta_*sca*_*type*_ref-*ref_sim*.pdf'`: pdfs of comparisons of model to the reference/control simulation (% change or log-ratios)
-## 4. Figure panels
+
+## 4. dNPP vs dZ and dP
+- run `Rscript NPP_vs_dP_and_dZ.R`
+- output: `dNPP_vs_dP_and_dZ_cols_olig_regions.pdf`
+
+## 5. Figure panels
 - Figure 1
   - 1a: run `Rscript template_map.R`, output is `template_map.pdf`, used for figure 1a. Currents and the rest of the figure were done manually in Inkscape
 - Figure 2
