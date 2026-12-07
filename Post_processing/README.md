@@ -71,19 +71,24 @@ OR
 - Figure S1
   - S1a-h: pages 2,5,23,26,30,33,72,75 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-virus_I.pdf`
 - Figure S2
-  - S2a-c: pages 62,57,54 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-virus.pdf` 
 - Figure S3
-  - S3a-j: pages 90, 89, 231, 230, 104,103,145,144,138,137 of `3D_darwin_maps_comparisons_bis_0_mol_ref-no_virus.pdf` 
-- Figure S4: page 73 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-no_virus_misc.pdf`
+- Figure S4
 - Figure S5
-  - S5a,b: pages 9 and 10 of `3D_darwin_maps_comparisons_new-prod_regions_log10_mol_ref-no_virus.pdf` 
+  - S2a-c: pages 62,57,54 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-virus.pdf`
 - Figure S6
-  - S6a-c: 206, 200, 194 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-no_virus_shunt.pdf` 
+  - S6a-f: pages 1,2,5,6,9,10 of  
 - Figure S7
-  - S7a-d: pages 20, 12, 8, 4 of `3D_darwin_maps_comparisons_new-prod_regions_bis_log10_mol_ref-no_virus.pdf` 
-- Figure S8
-  - S8a,b: pages 21 and 22 of `3D_darwin_maps_comparisons_oligotrophic_regions_trop_0_mol_ref-no_virus_shunt.pdf` 
+  - S3a-j: pages 90, 89, 231, 230, 104,103,145,144,138,137 of `3D_darwin_maps_comparisons_bis_0_mol_ref-no_virus.pdf` 
+- Figure S8: page 73 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-no_virus_misc.pdf`
 - Figure S9
+  - S5a,b: pages 9 and 10 of `3D_darwin_maps_comparisons_new-prod_regions_log10_mol_ref-no_virus.pdf` 
+- Figure S10
+  - S6a-c: 206, 200, 194 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-no_virus_shunt.pdf` 
+- Figure S11
+  - S7a-d: pages 20, 12, 8, 4 of `3D_darwin_maps_comparisons_new-prod_regions_bis_log10_mol_ref-no_virus.pdf` 
+- Figure S12
+  - S8a,b: pages 21 and 22 of `3D_darwin_maps_comparisons_oligotrophic_regions_trop_0_mol_ref-no_virus_shunt.pdf` 
+- Figure S13
   - S9a: same as 7a
   - 6b,c: pages 59, 94, 56, 91 of `oligotrophic_lat_transect_darwin_maps_comparisons_delta_log10_mol_ref-no_virus_shunt.pdf` 
   - S9d: same as 7e
