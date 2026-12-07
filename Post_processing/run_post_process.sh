@@ -13,3 +13,12 @@ sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_no_
 sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_I_growth *your_date* virus_shunt-100_I_growth
 
 sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_no_DON_transport *your_date* virus_shunt-100_no_DON_transport
+
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_mild *your_date* virus_shunt-100_mild
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_virulent *your_date* virus_shunt-100_virulent
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_Beckett *your_date* virus_shunt-100_Beckett
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_Weitz *your_date* virus_shunt-100_Weitz
+
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_dv2-half *your_date* virus_shunt-100_no-dv2
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_dv2-half *your_date* virus_shunt-100_dv2-half
+sbatch run_3D_darwin_post_process.sbatch run_3P1V1Z_3D_param_virus_shunt-100_dv2-double *your_date* virus_shunt-100_dv2-double
