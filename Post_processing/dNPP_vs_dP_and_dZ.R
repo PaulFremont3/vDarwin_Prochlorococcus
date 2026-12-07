@@ -1,7 +1,7 @@
 library(MASS)
 library(raster)
 
-shunts=c('100', '90', '75', '60', '50', '25', '0')
+shunts=c('100',  '75', '50')
 
 colos=c('navyblue', "chocolate", 'sandybrown', 'grey')
 lt=readRDS('lat.rds')
