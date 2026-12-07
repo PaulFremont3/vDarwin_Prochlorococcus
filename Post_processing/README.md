@@ -71,12 +71,18 @@ OR
 - Figure S1
   - S1a-h: pages 2,5,23,26,30,33,72,75 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-virus_I.pdf`
 - Figure S2
+  - S2a,e,i,m: pages 4,2,1,3 of `3D_darwin_maps_comparisons_bis_log10_ind_ref-virus_coexistence.pdf`
+  - S2b,f,j,n: pages 33, 29, 27, 31 of `3D_darwin_maps_comparisons_bis_log10_ind_ref-virus_coexistence.pdf`
+  - S2c,g,k,o: pages 24, 22, 21, 23 of `3D_darwin_maps_comparisons_bis_log10_ind_ref-virus_coexistence.pdf`
+  - S2d,h,l,p: pages 19, 17, 16, 218 of `3D_darwin_maps_comparisons_bis_log10_ind_ref-virus_coexistence.pdf`
 - Figure S3
+  - S2a-c: pages 58, 52, 55 of `3D_darwin_maps_comparisons_deltas_bis_log10_ind_ref-no_virus_viral_params.pdf`
 - Figure S4
+  - S4a-d: pages 76, 67, 70, 73 of `3D_darwin_maps_comparisons_deltas_bis_log10_ind_ref-no_virus_dv2.pdf` 
 - Figure S5
   - S2a-c: pages 62,57,54 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-virus.pdf`
 - Figure S6
-  - S6a-f: pages 1,2,5,6,9,10 of  
+  - S6a-f: pages 1,2,5,6,9,10 of  `dNPP_vs_dP_and_dZ_cols_olig_regions.pdf`
 - Figure S7
   - S3a-j: pages 90, 89, 231, 230, 104,103,145,144,138,137 of `3D_darwin_maps_comparisons_bis_0_mol_ref-no_virus.pdf` 
 - Figure S8: page 73 of `3D_darwin_maps_comparisons_deltas_bis_log10_mol_ref-no_virus_misc.pdf`
