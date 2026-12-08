@@ -4,7 +4,7 @@ Dependencies: R version 4.3.2 or equivalent, R libraries: ncdf4, viridis, matlab
 
 Note: the pipeline is written for running on a HPC system using sbatch (slurm). Alternatively, you can run the pipeline on your computer by running the Rscript commands found in the `.sbatch` files
 
-If you ran again all simulations, you can proceed to step 1, or if you downloaded model data outputs from the zenodo archive, you can proceed to step 2 directly.
+If you ran again all simulations, you can proceed to step 1, or if you downloaded model data outputs from the zenodo archive (`https://doi.org/10.5281/zenodo.24947670`, 38.2 GB), you can proceed to step 2 directly.
 
 ## 1. Post process each simulation: script `3D_darwin_post_process.R`
 ### 1.1  Post process each simulation
@@ -18,7 +18,7 @@ For each simulations, run the post processing that will save outputs as `.rds` f
  
 OR  
   
-### 1.2 download .rds files from the Zenodo archive and place them in the `Post_processing` directory  
+### 1.2 download .rds files from the Zenodo archive (`https://doi.org/10.5281/zenodo.24947670`) and place them in the `Post_processing` directory  
 
 ## 2. Run global scale maps model comparisons: script `comparisons_3D_analysis.R`
 - run all comparisons: `./run_comparisons_save.sh` => this will run and save (as `.rds` files) all model comparisons necessary for figure generation (maximum run time should be around 2 hours). If plotting is necessary again, use `./run_comparisons_plot.sh` to only run plotting (20 minutes maximum run time and low memory)
