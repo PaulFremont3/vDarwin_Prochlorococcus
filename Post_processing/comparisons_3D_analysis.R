@@ -108,7 +108,7 @@ if (ref_sim=='no_virus'){
   suffixes=c('virus_shunt-0','virus_shunt-25', 'virus_shunt-50','virus_shunt-60' , 'virus_shunt-75', 'virus_shunt-90' ,'virus_shunt-100', 'no_virus')
   suffixes_bis=c('V0', 'V25','V50','V60', 'V75', 'V90','V100', 'NV')
 } else if (ref_sim=='no_virus_shunt_all_100m'){
-  suffixes=c( 'virus_shunt-50_100m', 'virus_shunt-75_100m' ,'virus_shunt-100_100m', 'no_virus_100m')
+  suffixes=c('virus_shunt-0_100m','virus_shunt-25_100m', 'virus_shunt-50_100m','virus_shunt-60_100m' , 'virus_shunt-75_100m', 'virus_shunt-90_100m' ,'virus_shunt-100_100m', 'no_virus_100m')
   suffixes_bis=c('V0', 'V25','V50','V60', 'V75', 'V90','V100', 'NV')
 } else if (ref_sim=='virus_misc'){
   suffixes=c('virus_shunt-100_no_I', 'virus_shunt-100_I_growth','virus_shunt-100_no_DON_transport', 'virus_shunt-100')
@@ -1190,7 +1190,6 @@ for (suff in suffixes[1:ns]){
       template_map(min_lo, max_lo, min_lt, max_lt)
       image(lon[i1_lo:i2_lo], lat[i1_lt:i2_lt], ratio_p,add = TRUE, useRaster = TRUE, col = colos[51:100], zlim = zlim, main=paste('ratio Zmort/Vmort ', suff, sep=''))
       image(lon[i1_lo:i2_lo], lat[i1_lt:i2_lt], ratio_n,add = TRUE, useRaster = TRUE, col = colos[50:1], zlim = zlim, main=paste('ratio Zmort/Vmort ', suff, sep=''))
-      #image(lon[i1_lo:i2_lo], lat[i1_lt:i2_lt], ratio,add = TRUE, useRaster = TRUE, col = colos, zlim = zlim, main=paste('delta ', n, sep=''))
       axis_map(min_lo, max_lo, min_lt, max_lt, step_lo, step_lt)
       contour(lon[i1_lo:i2_lo], lat[i1_lt:i2_lt], ratio_cont, levels=c(0,1), add=T, labels=0, lwd=2)
       
@@ -2118,75 +2117,9 @@ if (grepl('no_virus', ref_sim)){
 
 par(mar=c(5.1, 4.1, 4.1, 2.1))
 
-#lt_cop=readRDS('latitude_copernicus.rds')
-#lo_cop=readRDS('longitude_copernicus.rds')
-
-#lon_mat_cop <- t(matrix(rep(lo_cop, each = length(lt_cop)), nrow = length(lt_cop)))
-#lat_mat_cop <- t(matrix(rep(lt_cop, times = length(lo_cop)), nrow = length(lt_cop)))
-
-#lon_vec_cop=as.vector(lon_mat_cop)
-#lat_vec_cop=as.vector(lat_mat_cop)
-
-#olig_cop=readRDS('oligotrophic_gyres_copernicus_climatology_2025.rds')
-#chl_cop=readRDS('chlorophyll_copernicus_climatology_2025.rds')
-
-#olig_cop_s=readRDS('oligotrophic_gyres_copernicus_climatology_surf_2025.rds')
-#chl_cop_s=readRDS('chlorophyll_copernicus_climatology_surf_2025.rds')
-
-
-#cop_pts <- cbind(lon_vec_cop, lat_vec_cop)
-#qry_pts <- cbind(lon_vec, lat_vec)
-
-#idx_closest <- nn2(cop_pts, qry_pts, k = 1)$nn.idx[,1]
-#idx_olig=which(olig_cop==2)
-#idx_holig=which(olig_cop==1)
-#keep <- idx_closest %in% c(idx_olig, idx_holig)
-#idx_closest[!keep] <- NA
-
-#idx_closest_olig  <- idx_closest
-#idx_closest_olig[!(idx_closest %in% idx_olig)] <- NA
-
-#idx_closest_holig <- idx_closest
-#idx_closest_holig[!(idx_closest %in% idx_holig)] <- NA
-
-#idx_closest_s <- nn2(cop_pts, qry_pts, k = 1)$nn.idx[,1]
-#idx_olig_s=which(olig_cop_s==2)
-#idx_holig_s=which(olig_cop_s==1)
-#keep_s <- idx_closest_s %in% c(idx_olig_s, idx_holig_s)
-#idx_closest_s[!keep_s] <- NA
-
-#idx_closest_olig_s  <- idx_closest_s
-#idx_closest_olig_s[!(idx_closest_s %in% idx_olig_s)] <- NA
-
-#idx_closest_holig_s <- idx_closest_s
-#idx_closest_holig_s[!(idx_closest_s %in% idx_holig_s)] <- NA
 
 lt_lim=40
-#olig_cop[,abs(lt_cop)>lt_lim]=0
-#olig_cop_s[,abs(lt_cop)>lt_lim]=0
 
-
-#dlat_cop <- 0.25 * deg2rad   # 0.25 degree in radians
-#dlon_cop <- 0.25 * deg2rad
-#lat_rad_cop <- lat_vec_cop * deg2rad
-#cell_area_cop <- (R^2) * cos(lat_rad_cop) * dlon_cop * dlat_cop
-
-
-#vec_cop=as.vector(olig_cop)
-#area_ho_cop=sum(cell_area_cop[olig_cop == 1], na.rm = TRUE)
-#print('area_ho_cop')
-#print(area_ho_cop)
-#area_o_cop=sum(cell_area_cop[olig_cop == 2], na.rm = TRUE)
-#print('area_o_cop')
-#print(area_o_cop)
-
-#vec_cop_s=as.vector(olig_cop_s)
-#area_ho_cop_s=sum(cell_area_cop[olig_cop_s == 1], na.rm = TRUE)
-#print('area_ho_cop_s')
-#print(area_ho_cop_s)
-#area_o_cop_s=sum(cell_area_cop[olig_cop_s == 2], na.rm = TRUE)
-#print('area_o_cop_s')
-#print(area_o_cop_s)
 
 regs=c('all', 'trop')
 for (reg in regs){
@@ -2284,11 +2217,7 @@ for (reg in regs){
         image(lon[i1_lo:i2_lo], lat[i1_lt:i2_lt], conts0, col = c(cols, 'gray'), useRaster = TRUE, add=T , breaks=seq(0.5, 3.5, by=1))
       }
       axis_map(min_lo, max_lo, min_lt, max_lt, step_lo, step_lt)
-      #if (vc=='chl'){
-      #  contour(x=lo_cop, y=lt_cop,z=olig_cop, levels = c(0,1,2), add=T, drawlabels = FALSE, lwd=2, lty = c(3, 1, 2))
-      #} else{
-      #  contour(x=lo_cop, y=lt_cop,z=olig_cop_s, levels = c(0,1,2), add=T, drawlabels = FALSE, lwd=2, lty = c(3, 1, 2))
-      #}
+
       diff_conts=matrix(0, nrow=nr, ncol=nc)
       diff_conts[conts==1 & conts_ref==1]=1
       diff_conts[conts==2 & conts_ref==2]=2
@@ -2348,14 +2277,14 @@ for (reg in regs){
     axis(side = 4, at = pct_ticks, labels = format(area_ticks, big.mark = ","))
     mtext("Area (km²)", side = 4, line = 3)
     
-    #if (vc=='chl')
-    #  surfaces1=cbind(surfaces*100/tot_surf_ocean, c(area_o_cop*100/tot_surf_ocean, area_ho_cop*100/tot_surf_ocean))
-    #else{
-    #  surfaces1=cbind(surfaces*100/tot_surf_ocean, c(area_o_cop_s*100/tot_surf_ocean, area_ho_cop_s*100/tot_surf_ocean))
-    #}
+    if (vc=='chl'){
+      surfaces1=surfaces*100/tot_surf_ocean 
+    }else{
+      surfaces1= surfaces*100/tot_surf_ocean
+    }
     print('surfaces1')
     print(surfaces1)
-    colnames(surfaces1)=colnames(surfaces)#, 'Cop')
+    colnames(surfaces1)=colnames(surfaces)
     barplot(surfaces1, col=c("chocolate", "sandybrown"), ylab='% OceanArea', beside=T)
     area_ticks <- pretty(c(0, max(surfaces)))
     pct_ticks <- 100 * area_ticks / tot_surf_ocean
@@ -2389,8 +2318,6 @@ for (reg in regs){
       
       abline(h=surfaces1[1,n_shunt+1], col="chocolate", lty=1, lwd=3)
       abline(h=surfaces1[2,n_shunt+1], col="sandybrown", lty=1, lwd=3)
-      #abline(h=surfaces1[1,length(shunts)+2], col="chocolate", lty=2, lwd=3)
-      #abline(h=surfaces1[2,length(shunts)+2], col="sandybrown", lty=2, lwd=3)
       
       axis(side = 4, at = pct_ticks, labels = format(area_ticks, big.mark = ","))
       mtext("Area (km²)", side = 4, line = 3)
@@ -2550,37 +2477,6 @@ for (reg in regs){
   dev.off()
 }
 
-
-#format_p <- function(p, digits = 2) {
-#  formatC(signif(p, digits), format = "fg", digits = digits)
-#}
-#if (ref_sim %in% c('no_virus', 'no_virus_shunt','no_virus_shunt_all') & region=='world'){
-#  pdf(paste('chlorophyll_correlations_', sca,'_',type,'_depth',de,'_', region,'_ref-',ref_sim ,'.pdf',sep=''))
-#  for (suff in suffixes[1:ns]){
-#    for (vc in c('chl', 'chl_surf')){
-#      chl=as.vector(data_to_plot[[suff]][[vc]])
-#      
-#      if (vc=='chl'){
-#        keep <- !is.na(idx_closest)
-#        chl_use     <- chl[keep]
-#        chl_cop_use <- chl_cop[idx_closest[keep]]
-#      } else{
-#        keep <- !is.na(idx_closest_s)
-#        chl_use     <- chl[keep]
-#        chl_cop_use <- chl_cop_s[idx_closest_s[keep]]
-#      }
-      
-#      co=cor.test(chl_cop_use, chl_use)
-#      p_val=co$p.value
-#      correl=co$estimate
-#      sel=!is.na(chl_cop_use) & !is.na(chl_use)
-#      rmse=sqrt(mean((chl_cop_use[sel] - chl_use[sel])^2))
-#      plot(chl_cop_use, chl_use, col='grey', pch=19, xlab='Data (Copernicus)', ylab='Model', ylim=c(0, 0.156),xlim=c(0, 0.1),main=paste(suff,' ',vc ,' , cor=',round(correl,2),', p-val=',signif(p_val,2),', rmse=',signif(rmse, 2), sep=''))
-#      abline(a = 0, b = 1, lwd=2)
-#    }
-#  }
-#  dev.off()
-#}
 
 
 if (ref_sim %in% c('no_virus_shunt', 'no_virus_shunt_all') & region=='world'){
